@@ -28,8 +28,9 @@ public class UnitTemperatureController {
             return "temperature/TemperatureIndex";
         }
 
-        if (unitTemperatureConverter.getValue().isNaN()) {
-            result.addError(new FieldError("unitConverter", "value", "This field is required"));
+        if (unitTemperatureConverter.getValue() == null) {
+            result.addError(new FieldError("unitTemperatureConverter", "value", "The value is required"));
+            return "temperature/TemperatureIndex";
         }
 
         unitTemperatureConverter.convert();

@@ -28,8 +28,9 @@ public class UnitLengthController {
             return "length/LengthIndex";
         }
 
-        if (unitLengthConverter.getValue().isNaN()) {
-            result.addError(new FieldError("unitConverter", "value", "This field is required"));
+        if (unitLengthConverter.getValue() == null) {
+            result.addError(new FieldError("unitLengthConverter", "value", "The value is required"));
+            return "length/LengthIndex";
         }
 
         unitLengthConverter.convert();

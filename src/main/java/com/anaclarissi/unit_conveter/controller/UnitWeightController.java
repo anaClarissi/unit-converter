@@ -28,13 +28,12 @@ public class UnitWeightController {
             return "weight/WeightIndex";
         }
 
-        if (unitWeightConverter.getValue().isNaN()) {
-            result.addError(new FieldError("unitConverter", "value", "This field is required"));
+        if (unitWeightConverter.getValue() == null) {
+            result.addError(new FieldError("unitWeightConverter", "value", "The value is required"));
+            return "length/LengthIndex";
         }
 
         unitWeightConverter.convert();
-
-        System.out.println(unitWeightConverter.getResult());
 
         return "weight/WeightIndex";
 
