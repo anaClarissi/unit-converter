@@ -30,7 +30,7 @@ public class UnitWeightController {
 
         if (unitWeightConverter.getValue() == null) {
             result.addError(new FieldError("unitWeightConverter", "value", "The value is required"));
-            return "length/LengthIndex";
+            return "weight/WeightIndex";
         }
 
         unitWeightConverter.convert();
